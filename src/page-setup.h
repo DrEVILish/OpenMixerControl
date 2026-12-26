@@ -5,9 +5,9 @@ using namespace std;
 namespace OMC
 {
 
-class PageSetup: public Page
+class PageSetup : public Page
 {
-    using enum MP_ID;
+        using enum MP_ID;
 
     public:
         PageSetup(PageBaseParameter* pagebasepar) : Page(pagebasepar)
@@ -46,9 +46,12 @@ class PageSetup: public Page
             // lv_label_set_text_fmt(objects.setup_versioninfotext, "%s", versioninfo.c_str());
         }
 
-        void OnShow() override 
+        void OnShow() override
         {
-            //config->SurfaceBind(SurfaceElementId::DISPLAY_ENCODER_1, MixerparameterAction::CHANGE, DSP2_PROGRAM);
+            // config->SurfaceBind(SurfaceElementId::DISPLAY_ENCODER_1, MixerparameterAction::CHANGE, DSP2_PROGRAM);
+
+            config->SurfaceBind(SurfaceElementId::DISPLAY_ENCODER_1, MixerparameterAction::CHANGE, SOLO_TAPPOINT);
+            config->SurfaceBind(SurfaceElementId::DISPLAY_ENCODER_2, MixerparameterAction::CHANGE, MONITOR_VOLUME);
 
             config->SurfaceBind(SurfaceElementId::DISPLAY_ENCODER_3, MixerparameterAction::CHANGE_SELECTED_CHANNEL, CHANNEL_COLOR);
             config->SurfaceBind(SurfaceElementId::DISPLAY_ENCODER_BUTTON_3, MixerparameterAction::TOGGLE_SELECTED_CHANNEL, CHANNEL_COLOR_INVERTED);

@@ -24,7 +24,7 @@ fi
 mkdir -p "${BUILD_DIR}" "${DOCKER_CONFIG_DIR}"
 
 DOCKER_CONFIG="${DOCKER_CONFIG_DIR}" DOCKER_HOST="${DOCKER_HOST_URI}" DOCKER_BUILDKIT=0 \
-docker build -t "${DOCKER_IMAGE}" - <<'DOCKERFILE'
+    docker build -t "${DOCKER_IMAGE}" - <<'DOCKERFILE'
 FROM debian:trixie
 ENV DEBIAN_FRONTEND=noninteractive
 RUN dpkg --add-architecture armhf \
@@ -84,16 +84,16 @@ RUN cd ${BUILD_DIR} \
 DOCKERFILE
 
 DOCKER_CONFIG="${DOCKER_CONFIG_DIR}" DOCKER_HOST="${DOCKER_HOST_URI}" \
-docker run --rm \
-  -i \
-  -u "$(id -u):$(id -g)" \
-  -v "${ROOT_DIR}:${ROOT_DIR}" \
-  -w "${ROOT_DIR}" \
-  -e ROOT_DIR="${ROOT_DIR}" \
-  -e BUILD_DIR="${BUILD_DIR}" \
-  -e BUILD_TARGET="${BUILD_TARGET}" \
-  "${DOCKER_IMAGE}" \
-  bash -s <<'BUILD'
+    docker run --rm \
+    -i \
+    -u "$(id -u):$(id -g)" \
+    -v "${ROOT_DIR}:${ROOT_DIR}" \
+    -w "${ROOT_DIR}" \
+    -e ROOT_DIR="${ROOT_DIR}" \
+    -e BUILD_DIR="${BUILD_DIR}" \
+    -e BUILD_TARGET="${BUILD_TARGET}" \
+    "${DOCKER_IMAGE}" \
+    bash -s <<'BUILD'
 set -euo pipefail
 
 export PATH=/opt/cross/bin:$PATH
@@ -105,6 +105,7 @@ GLAZE_DIR="${LIB_EXT_DIR}/glaze"
 LIBARTNET_DIR="${LIB_EXT_DIR}/libartnet"
 DOCTEST_DIR="${LIB_EXT_DIR}/doctest"
 OSC_DIR="${LIB_EXT_DIR}/small-osc"
+CIVETWEB_DIR="${LIB_EXT_DIR}/civetweb"
 
 # Ordner anlegen
 if [ ! -d "$LIB_EXT_DIR" ]; then
@@ -117,6 +118,7 @@ git clone --depth 1 --single-branch --branch v7.7.1 https://github.com/stephenbe
 git clone --depth 1 --single-branch https://github.com/OpenLightingProject/libartnet.git ${LIBARTNET_DIR} || git -C ${LIBARTNET_DIR} reset --hard HEAD
 git clone --depth 1 --single-branch --branch v2.5.2 https://github.com/doctest/doctest.git ${DOCTEST_DIR} || git -C ${DOCTEST_DIR} reset --hard HEAD
 git clone --depth 1 --single-branch https://github.com/OpenMixerProject/SmallOSC.git ${OSC_DIR} || git -C ${OSC_DIR} reset --hard HEAD
+git clone --depth 1 --single-branch --branch v1.16 https://github.com/civetweb/civetweb.git ${CIVETWEB_DIR} || git -C ${CIVETWEB_DIR} reset --hard HEAD
 
 make ROOT_DIR=${ROOT_DIR} BUILD_TARGET=${BUILD_TARGET} -j$(nproc)
 

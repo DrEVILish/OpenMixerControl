@@ -10,7 +10,8 @@ namespace OMC
 {
 
 // Class for holding only "temporary" state data during runtime
-class State {
+class State
+{
 
     public:
 
@@ -26,6 +27,13 @@ class State {
         float dspVersion[2];
 
         srDspChannel rChannel[MAX_EQ_CHANNELS];
+
+        // peaks of the DSP-signals without a vchannel: FX-Insert 1-8, DSP2-Aux 1-8, Monitor L/R and Talkback
+        uint32_t extraMeter[EXTRA_METERS] = {};
+        uint32_t extraMeterDecay[EXTRA_METERS] = {};
+
+        // spectrum of DSP2: 64 logarithmic bands, amplitude with full-scale = 2^31 (see rta.c of OpenAudioDSP)
+        float rtaData[RTA_BANDS] = {};
 
         bool x32core_lcdmode_setup;
         uint8_t ledbrightness = LED_BRIGHTNESS_4;

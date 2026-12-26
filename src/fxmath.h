@@ -5,15 +5,18 @@
 namespace OMC
 {
 
-class FxMath : X32Base {
+class FxMath : X32Base
+{
 
     public:
 
         FxMath(X32BaseParameter* basepar);
         void RecalcFilterCoefficients_PEQ(sPEQ* peq);
+        uint CalcChannelEq(uint chanIndex, sPEQ peq[MAX_CHAN_EQS]);
+        uint CalcChannelLowcut(uint chanIndex, sPEQ sections[MAX_LOWCUT_SECTIONS]);
         float CalcFrequencyResponse_LC(float f, float fc, float fs);
         float CalcFrequencyResponse_HC(float f, float fc, float fs);
-        float CalcFrequencyResponse_PEQ(float a0, float a1, float a2,  float b1, float b2, float f, float fs);
+        float CalcFrequencyResponse_PEQ(float a0, float a1, float a2, float b1, float b2, float f, float fs);
         void CalcResponse_PEQ(const sPEQ* peq, float phi, float cosOmega, float sinOmega, float* magnitudeSquared, float* real, float* imag);
         float CalcPhaseResponse_LC(float f, float fc);
         float CalcPhaseResponse_HC(float f, float fc);
@@ -33,6 +36,7 @@ class FxMath : X32Base {
         void fxCalcParameters_GuitarAmp(float data[], float preAmp, float buzz, float punch, float crunch, float drive, float level, float even, float odd, bool cabinet);
         void fxCalcParameters_DeFeedback(float data[], float sensitiviy, float maxDepth, float notchBandwidth, float numberOfFilters, float fixedFilters, float holdTime, float releaseRate, bool safetyGain);
         void fxCalcParameters_SurroundUpmixer(float data[], float CenterAmount, float FrontWidth, float PrimaryGain, float FrontAmbience, float AntiPhasetoRear, float RearAmbience, float RearDirect, float RearDelay, float DecorrelationGain, float ReverbSend, float RT60, float ReverbRear, float ReverbFront);
+        void fxCalcParameters_RoomCal(float data[], int numberOfPEQs, bool performCalibration, bool resetParameters, int numberOfMics, float maximumFrequency);
 };
 
 }
